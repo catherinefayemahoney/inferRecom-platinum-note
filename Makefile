@@ -14,7 +14,7 @@ export JOBS
 STAMPS := data/.stamps
 
 .PHONY: all prepare clean
-all: $(STAMPS)/widths
+all: $(STAMPS)/widths $(STAMPS)/compare
 prepare: $(STAMPS)/qc
 
 $(STAMPS):
@@ -39,6 +39,9 @@ $(STAMPS)/inferrecom: 02_recombination_detection/03_run_inferrecom.R $(STAMPS)/m
 	Rscript $< && touch $@
 
 $(STAMPS)/widths: 02_recombination_detection/04_crossover_widths.R $(STAMPS)/inferrecom
+	Rscript $< && touch $@
+
+$(STAMPS)/compare: 02_recombination_detection/05_compare_truthset.R $(STAMPS)/inferrecom
 	Rscript $< && touch $@
 
 clean:

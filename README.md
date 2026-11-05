@@ -23,6 +23,7 @@ Each step is also a script that runs from the project root, in this order:
 | 5 | `02_recombination_detection/02_split_by_chromosome.sh` | One PLINK fileset per chromosome |
 | 6 | `02_recombination_detection/03_run_inferrecom.R` | Runs the three `inferRecom` functions and writes the results |
 | 7 | `02_recombination_detection/04_crossover_widths.R` | Mean, SD and median of the crossover interval widths (`crossover_widths_summary.csv`) |
+| 8 | `02_recombination_detection/05_compare_truthset.R` | Compares the `xoPhase()` haplotypes with the truthset's own phase, with a negative control (`phase_truthset_*.csv`) |
 
 Settings (download URLs, QC thresholds) are in `config.sh`. The pedigree is in `01_data_preparation/pedigree.tsv`.
 
