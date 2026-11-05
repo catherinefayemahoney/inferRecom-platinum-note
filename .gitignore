@@ -1,0 +1,16 @@
+# Generated or downloaded data: rebuilt by `make`
+data/
+
+# R and editor files
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+Rplots.pdf
+
+# Notes for Claude Code, not part of the project
+CLAUDE.md
+
+# Rendered documents
+*.html
+*_files/

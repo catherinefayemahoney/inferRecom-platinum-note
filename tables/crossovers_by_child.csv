@@ -1,0 +1,10 @@
+"Individual","Role","Maternal","Paternal","Total"
+"NA12879","Daughter",57,34,91
+"NA12881","Daughter",34,29,63
+"NA12882","Son",44,31,75
+"NA12885","Daughter",30,24,54
+"NA12886","Son",29,26,55
+"Mean per meiosis","",38.8,28.8,67.6
+"SD","",11.8,4,15.5
+"Expected per meiosis (map length / 100)","",40.9,26.1,67
+"Observed / expected","",0.95,1.1,1.01
