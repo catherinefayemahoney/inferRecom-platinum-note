@@ -1,10 +1,10 @@
 "comparison","role","group","hetGenotypes","hetPhased","agree","percentPhased","percentAgree","parentSwitches","consecutivePairs"
 "chr1-22","child","bothParentsHet",2194150,2092690,2092690,95.38,100,NA,NA
-"chr1-22","parent","bothParentsHet",1752386,1711782,1702259,97.68,99.4437,NA,NA
+"chr1-22","parent","bothParentsHet",1752386,1711782,1711782,97.68,100,NA,NA
 "chr1-22","child","other",10614638,10614638,10614638,100,100,NA,NA
-"chr1-22","parent","other",3330686,3330686,3312457,100,99.4527,NA,NA
+"chr1-22","parent","other",3330686,3330686,3330686,100,100,NA,NA
 "chr1-22","child","all",12808788,12707328,12707328,99.21,100,NA,NA
-"chr1-22","parent","all",5083072,5042468,5014716,99.2,99.4496,1,5042424
+"chr1-22","parent","all",5083072,5042468,5042468,99.2,100,0,5042424
 "negative control: chr22, 5% of child genotypes swapped","child","bothParentsHet",42658,34943,33217,81.91,95.0605,NA,NA
 "negative control: chr22, 5% of child genotypes swapped","child","other",141756,141756,134498,100,94.8799,NA,NA
 "negative control: chr22, 5% of child genotypes swapped","child","all",184414,176699,167715,95.82,94.9156,NA,NA

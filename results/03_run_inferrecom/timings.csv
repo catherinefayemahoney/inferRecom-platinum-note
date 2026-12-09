@@ -1,0 +1,4 @@
+"step","seconds","workers","chromosomes","cores"
+"xoDetect",60.3,1,22,8
+"hzRun",26.2,1,22,8
+"xoPhase",703,1,22,8

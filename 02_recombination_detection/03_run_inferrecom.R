@@ -21,7 +21,7 @@
 ## Set JOBS for the number of parallel workers for xoDetect() and hzRun()
 ## (default 4), PHASE_JOBS for xoPhase() (default 2).
 ##
-## Output (results/): crossovers.{csv,rds}, xo_counts_by_chr.csv,
+## Output (results/03_run_inferrecom/): crossovers.{csv,rds}, xo_counts_by_chr.csv,
 ## crossovers_summary.csv, roh.{csv,rds}, phasing_summary.csv, timings.csv,
 ## software_versions.txt, sessionInfo.txt. Phased VCFs go to data/phased/.
 
@@ -42,7 +42,7 @@ minSnps <- 100
 mapSex <- c(mother = "female", father = "male")
 param <- MulticoreParam(workers = jobs, progressbar = FALSE)
 
-dir.create("results", showWarnings = FALSE)
+dir.create("results/03_run_inferrecom", recursive = TRUE, showWarnings = FALSE)
 dir.create("data/phased", recursive = TRUE, showWarnings = FALSE)
 
 timings <- list()
@@ -75,18 +75,18 @@ detectOne <- function(i) {
 
 xoList <- timed("xoDetect", bplapply(seq_len(nrow(tasks)), detectOne, BPPARAM = param))
 tasks$n <- lengths(xoList)
-write.csv(tasks, "results/xo_counts_by_chr.csv", row.names = FALSE)
+write.csv(tasks, "results/03_run_inferrecom/xo_counts_by_chr.csv", row.names = FALSE)
 
 ## Chromosomes have no sequence levels in common, which is expected here
 crossovers <- suppressWarnings(do.call(c, unname(xoList[tasks$n > 0L])))
-saveRDS(crossovers, "results/crossovers.rds")
-write.csv(as.data.frame(crossovers), "results/crossovers.csv", row.names = FALSE)
+saveRDS(crossovers, "results/03_run_inferrecom/crossovers.rds")
+write.csv(as.data.frame(crossovers), "results/03_run_inferrecom/crossovers.csv", row.names = FALSE)
 
 ## Crossovers per meiosis against the number expected from the genetic map
 ## (map length in cM / 100)
 fam <- read.table("data/chr/chr1.fam", col.names = c("fid", "iid", "pat", "mat", "sex", "phe"))
 nChildren <- sum(fam$pat != "0")
-mapLen <- read.csv("results/map_liftover_summary.csv")
+mapLen <- read.csv("results/02_make_maps/map_liftover_summary.csv")
 cmTotal <- c(
     mother = sum(mapLen$cmB38[mapLen$sex == "female"]),
     father = sum(mapLen$cmB38[mapLen$sex == "male"])
@@ -99,7 +99,7 @@ xoSummary <- do.call(rbind, lapply(c("mother", "father"), function(p) {
     )
 }))
 xoSummary$ratio <- xoSummary$perMeiosis / xoSummary$expectedPerMeiosis
-write.csv(xoSummary, "results/crossovers_summary.csv", row.names = FALSE)
+write.csv(xoSummary, "results/03_run_inferrecom/crossovers_summary.csv", row.names = FALSE)
 
 ## --- Runs of homozygosity: hzRun() ------------------------------------------
 
@@ -112,8 +112,8 @@ hzOne <- function(chr) {
 }
 hzList <- timed("hzRun", bplapply(chroms, hzOne, BPPARAM = param))
 roh <- suppressWarnings(do.call(c, unname(hzList[lengths(hzList) > 0L])))
-saveRDS(roh, "results/roh.rds")
-write.csv(as.data.frame(roh), "results/roh.csv", row.names = FALSE)
+saveRDS(roh, "results/03_run_inferrecom/roh.rds")
+write.csv(as.data.frame(roh), "results/03_run_inferrecom/roh.csv", row.names = FALSE)
 
 ## --- Phasing: xoPhase() -----------------------------------------------------
 
@@ -147,7 +147,7 @@ phaseParam <- MulticoreParam(
     workers = phaseJobs, tasks = length(phaseChroms), progressbar = FALSE
 )
 phaseList <- timed("xoPhase", bplapply(phaseChroms, phaseOne, BPPARAM = phaseParam))
-write.csv(do.call(rbind, phaseList), "results/phasing_summary.csv", row.names = FALSE)
+write.csv(do.call(rbind, phaseList), "results/03_run_inferrecom/phasing_summary.csv", row.names = FALSE)
 
 ## --- Record what was run ----------------------------------------------------
 
@@ -158,7 +158,7 @@ write.csv(
         chromosomes = c(xoDetect = 22, hzRun = 22, xoPhase = length(phaseChroms))[names(timings)],
         cores = parallel::detectCores()
     ),
-    "results/timings.csv",
+    "results/03_run_inferrecom/timings.csv",
     row.names = FALSE
 )
 sh <- function(cmd, args) {
@@ -175,8 +175,8 @@ writeLines(c(
         snpFilter, cmFilter, minMb, minSnps
     ),
     paste("xoPhase chromosomes:", paste(phaseChroms, collapse = ", "))
-), "results/software_versions.txt")
-writeLines(capture.output(sessionInfo()), "results/sessionInfo.txt")
+), "results/03_run_inferrecom/software_versions.txt")
+writeLines(capture.output(sessionInfo()), "results/03_run_inferrecom/sessionInfo.txt")
 
 print(xoSummary, digits = 3)
 message("Runs of homozygosity: ", length(roh))

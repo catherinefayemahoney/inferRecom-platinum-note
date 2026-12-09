@@ -11,6 +11,10 @@
 ##                             genetic length
 ##   crossovers_list.csv       every crossover found by xoDetect(), with all its
 ##                             output columns (strand, always "*", left out)
+##   crossovers_vs_published.csv  each crossover with the published one it
+##                             overlaps (same child and parent): both
+##                             intervals, overlap, midpoint difference,
+##                             Strand-seq support
 ##
 ## Run from the project root, after make:  Rscript tables/make_tables.R
 
@@ -22,10 +26,11 @@ ped <- read.delim("01_data_preparation/pedigree.tsv", colClasses = "character")
 ped$role <- ifelse(ped$father == "0", ifelse(ped$sex == "1", "Father", "Mother"),
     ifelse(ped$sex == "1", "Son", "Daughter")
 )
-xo <- read.csv("results/crossovers.csv")
-xoSummary <- read.csv("results/crossovers_summary.csv")
-widths <- read.csv("results/crossover_widths_summary.csv")
-roh <- read.csv("results/roh.csv")
+xo <- read.csv("results/03_run_inferrecom/crossovers.csv")
+xoSummary <- read.csv("results/03_run_inferrecom/crossovers_summary.csv")
+widths <- read.csv("results/04_crossover_widths/crossover_widths_summary.csv")
+roh <- read.csv("results/03_run_inferrecom/roh.csv")
+matched <- read.csv("results/06_crossovers_vs_published/published_comparison_matched.csv")
 
 writeTable <- function(df, name) {
     write.csv(df, file.path("tables", name), row.names = FALSE, na = "")
@@ -79,6 +84,23 @@ xoList <- data.frame(
     check.names = FALSE
 )
 writeTable(xoList, "crossovers_list.csv")
+
+## --- Crossovers matched with the published ones --------------------------------
+## One row per crossover found here, with the published crossover (Kronenberg
+## et al. 2025, Table S3) that overlaps it for the same child and parent
+writeTable(data.frame(
+    Chromosome = matched$chr, Child = matched$child,
+    Parent = ifelse(matched$parent == "mother", "Maternal", "Paternal"),
+    `Ours: start` = matched$oursStart, `Ours: end` = matched$oursEnd,
+    `Ours: width (kb)` = round(matched$oursWidth / 1e3, 1),
+    `Published: start` = matched$publishedStart, `Published: end` = matched$publishedEnd,
+    `Published: width (kb)` = round(matched$publishedWidth / 1e3, 1),
+    `Overlap (kb)` = round(matched$overlap / 1e3, 1),
+    `Midpoint difference (kb)` = round(matched$midpointDifference / 1e3, 1),
+    `Published midpoint in ours` = ifelse(matched$oursContainsPublishedMidpoint, "Yes", "No"),
+    `Strand-seq support` = ifelse(matched$strandSeqSupport == "YES", "Yes", "No"),
+    check.names = FALSE
+), "crossovers_vs_published.csv")
 
 ## --- Crossover interval widths -------------------------------------------------
 widthTable <- data.frame(

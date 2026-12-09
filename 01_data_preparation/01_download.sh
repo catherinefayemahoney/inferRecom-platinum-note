@@ -37,5 +37,5 @@ fetch "$HQ_BED"
 
 # Record checksums so that a later download can be compared with this one
 (cd data/raw && md5sum "$TRUTHSET_VCF" "$TRUTHSET_VCF.tbi" "$HQ_BED") > data/raw/md5sums.txt
-mkdir -p results
-cp data/raw/md5sums.txt results/download_md5sums.txt
+mkdir -p results/download
+cp data/raw/md5sums.txt results/download/download_md5sums.txt

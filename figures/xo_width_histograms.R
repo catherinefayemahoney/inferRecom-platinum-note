@@ -1,7 +1,8 @@
 ## Histograms of the widths of the crossover intervals found by xoDetect():
 ## the distance (bp) between the two SNPs that flank each crossover, from
-## results/crossovers.csv (all chromosomes, both parents, all five children).
+## results/03_run_inferrecom/crossovers.csv (all chromosomes, both parents, all five children).
 ##
+## In figures/xo_width_histograms/:
 ##   1. xo_width_log.png            width, log10 scale
 ##   2. xo_width_log_trimmed.png    width, log10 scale, widths > 1,000,000 bp trimmed
 ##   3. xo_width_raw.png            width
@@ -15,7 +16,7 @@ if (!file.exists("config.sh")) {
 }
 suppressPackageStartupMessages(library(ggplot2))
 
-xo <- read.csv("results/crossovers.csv")
+xo <- read.csv("results/03_run_inferrecom/crossovers.csv")
 trimAt <- 1e6
 trimmed <- xo[xo$width <= trimAt, ]
 nOut <- nrow(xo) - nrow(trimmed)
@@ -105,12 +106,14 @@ plots <- list(
     )
 )
 
+singleDir <- "figures/xo_width_histograms"
+dir.create(singleDir, showWarnings = FALSE)
 for (name in names(plots)) {
-    ggsave(file.path("figures", paste0(name, ".png")), plots[[name]],
+    ggsave(file.path(singleDir, paste0(name, ".png")), plots[[name]],
         width = 6.5, height = 4, dpi = 300, bg = surface
     )
 }
-message("Wrote ", paste0("figures/", names(plots), ".png", collapse = ", "))
+message("Wrote ", paste0(singleDir, "/", names(plots), ".png", collapse = ", "))
 
 ## --- The four as one figure, panels a-d ---------------------------------------
 ## Short panel titles, no subtitles; the trimming is stated once in the
@@ -148,7 +151,8 @@ figTitle <- grid::textGrob(
 panelFigure <- gridExtra::arrangeGrob(
     grobs = grobs, ncol = 2, top = figTitle, padding = grid::unit(20, "pt")
 )
-ggsave("figures/xo_width_histograms_panel.png", panelFigure,
+panelFile <- file.path(singleDir, "xo_width_histograms_panel.png")
+ggsave(panelFile, panelFigure,
     width = 11, height = 7.5, dpi = 300, bg = surface
 )
-message("Wrote figures/xo_width_histograms_panel.png")
+message("Wrote ", panelFile)

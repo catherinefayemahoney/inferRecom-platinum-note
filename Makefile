@@ -14,7 +14,7 @@ export JOBS
 STAMPS := data/.stamps
 
 .PHONY: all prepare clean
-all: $(STAMPS)/widths $(STAMPS)/compare
+all: $(STAMPS)/widths $(STAMPS)/compare $(STAMPS)/published
 prepare: $(STAMPS)/qc
 
 $(STAMPS):
@@ -42,6 +42,9 @@ $(STAMPS)/widths: 02_recombination_detection/04_crossover_widths.R $(STAMPS)/inf
 	Rscript $< && touch $@
 
 $(STAMPS)/compare: 02_recombination_detection/05_compare_truthset.R $(STAMPS)/inferrecom
+	Rscript $< && touch $@
+
+$(STAMPS)/published: 02_recombination_detection/06_compare_published.R reference/platinum_pedigree_published_crossovers.tsv $(STAMPS)/inferrecom
 	Rscript $< && touch $@
 
 clean:

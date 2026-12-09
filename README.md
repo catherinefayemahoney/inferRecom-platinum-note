@@ -24,20 +24,24 @@ Each step is also a script that runs from the project root, in this order:
 | 6 | `02_recombination_detection/03_run_inferrecom.R` | Runs the three `inferRecom` functions and writes the results |
 | 7 | `02_recombination_detection/04_crossover_widths.R` | Mean, SD and median of the crossover interval widths (`crossover_widths_summary.csv`) |
 | 8 | `02_recombination_detection/05_compare_truthset.R` | Compares the `xoPhase()` haplotypes with the truthset's own phase, with a negative control (`phase_truthset_*.csv`) |
+| 9 | `02_recombination_detection/06_compare_published.R` | Compares the crossovers with those published by the Platinum Pedigree Consortium (Kronenberg et al. 2025, Table S3), in `reference/platinum_pedigree_published_crossovers.tsv` (`published_comparison_*.csv`) |
 
 Settings (download URLs, QC thresholds) are in `config.sh`. The pedigree is in `01_data_preparation/pedigree.tsv`.
 
 ## Requirements
 
-- `bcftools`, `plink2`, Python 3, `curl`, GNU `make`
+- `bcftools`, `plink2`, `curl`, GNU `make`
 - R (4.6 or later) with `inferRecom` and its dependencies, plus `rtracklayer` for the map lift-over
+- For the figures: `Gviz`, `ggplot2` and `gridExtra`
 - About 1.5 GB of free disk and an internet connection
 
-`inferRecom` is loaded with `library()` if installed. Otherwise the scripts load it from the source folder in `INFERRECOM_SRC` (default `~/Documents/Bioconductor/inferRecom`).
+`inferRecom` is loaded with `library()` if installed. Otherwise the scripts load it from the source folder in `INFERRECOM_SRC` (default `~/Documents/Bioconductor/inferRecom`). The version and commit used are written to `results/03_run_inferrecom/software_versions.txt`.
+
+The results here were made with `inferRecom` 0.99.5 plus development changes (commit `77117fd`), in which `xoDetect()` analyses all children of a family together instead of in triples. With the 0.99.5 release, two maternal crossovers are assigned to the wrong child.
 
 ### Phasing and memory
 
-`xoPhase()` phases all 22 chromosomes by default, in 2 parallel workers (`PHASE_JOBS`). One at a time, the 22 chromosomes took about 10 minutes in all. Each worker holds a whole chromosome and needs up to about 2 GB of memory, so keep `PHASE_JOBS` low on a small machine. To phase fewer chromosomes or use one worker:
+`xoPhase()` phases all 22 chromosomes by default, in 2 parallel workers (`PHASE_JOBS`). One at a time, the 22 chromosomes took about 12 minutes in all. Each worker holds a whole chromosome and needs up to about 2 GB of memory, so keep `PHASE_JOBS` low on a small machine. To phase fewer chromosomes or use one worker:
 
 ```bash
 PHASE_CHROMS=21,22 PHASE_JOBS=1 make     # phase chr21 and chr22 only, one at a time
@@ -51,10 +55,26 @@ The phased VCFs in `data/phased/` code genotypes against `REF` = PLINK allele 2 
 
 | Folder | Contents |
 |---|---|
-| `results/` | Crossovers (`crossovers.csv`), runs of homozygosity (`roh.csv`), crossovers per meiosis against the map expectation (`crossovers_summary.csv`), phasing summary, run times, software versions |
-| `results/qc/` | Missingness per sample and a table of what each QC step removed |
+| `results/` | One folder per script, numbered in the order the pipeline runs them (below) |
+| `results/01_quality_control/` | Missingness per sample and a table of what each QC step removed (`03_quality_control.sh`) |
+| `results/02_make_maps/` | Genetic map lift-over summary (`01_make_maps.R`) |
+| `results/03_run_inferrecom/` | Crossovers (`crossovers.csv`), runs of homozygosity (`roh.csv`), crossovers per meiosis against the map expectation (`crossovers_summary.csv`), phasing summary, run times, software versions (`03_run_inferrecom.R`) |
+| `results/04_crossover_widths/` | Crossover interval widths (`04_crossover_widths.R`) |
+| `results/05_phasing_vs_truthset/` | `xoPhase()` phase against the truthset's phase (`05_compare_truthset.R`) |
+| `results/06_crossovers_vs_published/` | Crossovers against the published ones (`06_compare_published.R`) |
 | `data/` | Downloaded and generated data. Not under version control; rebuilt by `make` |
-| `figures/`, `tables/` | For the note |
+| `reference/` | The published crossovers used in step 9 (see `reference/README.md`) |
+| `tables/` | Tables for the note, made by `tables/make_tables.R` |
+| `figures/` | Figures for the note, one script each (below) |
+
+The tables and figures are not made by `make`. After `make`, run from the project root:
+
+| Script | Output |
+|---|---|
+| `tables/make_tables.R` | Crossovers per child, every crossover, crossovers matched with the published ones, interval widths, runs of homozygosity (`tables/*.csv`) |
+| `figures/truthset_crossovers_combined_gviz.R` | Maternal and paternal crossover intervals of each child, one figure per chromosome (`figures/truthset_crossovers_combined/`) |
+| `figures/xo_width_histograms.R` | Histograms of the crossover interval widths (`figures/xo_width_histograms/`) |
+| `figures/phasing_inheritance.R` | Phase-ambiguous segments and crossovers on chr1-22 (`figures/phasing_inheritance_genome.png`) |
 
 ## Notes
 
@@ -65,4 +85,4 @@ The phased VCFs in `data/phased/` code genotypes against `REF` = PLINK allele 2 
 
 ## Data and software
 
-Platinum Pedigree Consortium, [Platinum-Pedigree-Datasets](https://github.com/Platinum-Pedigree-Consortium/Platinum-Pedigree-Datasets). Genetic maps: Bhérer C, Campbell CL, Auton A (2017), *Nature Communications* 8:14994, [Bherer_etal_SexualDimorphismRecombination](https://github.com/cbherer/Bherer_etal_SexualDimorphismRecombination).
+Platinum Pedigree Consortium, [Platinum-Pedigree-Datasets](https://github.com/Platinum-Pedigree-Consortium/Platinum-Pedigree-Datasets). Published crossovers: Kronenberg Z et al. (2025), The Platinum Pedigree: a long-read benchmark for genetic variants, *Nature Methods*, Supplementary Table S3 (see `reference/README.md`). Genetic maps: Bhérer C, Campbell CL, Auton A (2017), *Nature Communications* 8:14994, [Bherer_etal_SexualDimorphismRecombination](https://github.com/cbherer/Bherer_etal_SexualDimorphismRecombination).

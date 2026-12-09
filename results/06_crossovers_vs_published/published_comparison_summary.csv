@@ -1,0 +1,25 @@
+"measure","value"
+"children compared",5
+"published crossovers, all children and chromosomes",539
+"published crossovers, children compared, autosomes",339
+"crossovers found here (xoDetect)",339
+"ours overlapping a published crossover (same child and parent)",339
+"published overlapping one of ours",339
+"ours within 100 kb of a published crossover",339
+"published within 100 kb of ours",339
+"ours within 1 Mb of a published crossover",339
+"published within 1 Mb of ours",339
+"father: ours",144
+"father: published",144
+"father: ours overlapping published",144
+"father: published overlapping ours",144
+"mother: ours",195
+"mother: published",195
+"mother: ours overlapping published",195
+"mother: published overlapping ours",195
+"matched pairs",339
+"matched pairs: our interval contains the published midpoint",339
+"matched pairs: median |midpoint difference| (bp)",1058
+"matched pairs: median width, ours (bp)",19648
+"matched pairs: median width, published (bp)",7182
+"published crossovers with Strand-seq support, children compared, autosomes",337

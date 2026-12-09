@@ -24,7 +24,7 @@
 ## Run from the project root, after 03_run_inferrecom.R:
 ##   Rscript 02_recombination_detection/05_compare_truthset.R
 ##
-## Output (results/):
+## Output (results/05_phasing_vs_truthset/):
 ##   phase_truthset_comparison.csv  summary by role and SNP group, and the
 ##                                  negative control
 ##   phase_truthset_by_chr.csv      the same counts per chromosome and person
@@ -32,6 +32,7 @@
 
 source("02_recombination_detection/helpers.R")
 requireProjectRoot()
+dir.create("results/05_phasing_vs_truthset", recursive = TRUE, showWarnings = FALSE)
 
 cfg <- readLines("config.sh")
 truthName <- sub('^TRUTHSET_VCF="?([^"]*)"?.*$', "\\1", grep("^TRUTHSET_VCF=", cfg, value = TRUE))
@@ -184,9 +185,9 @@ parentAll <- summaryTable$comparison == "chr1-22" & summaryTable$role == "parent
 summaryTable$parentSwitches <- ifelse(parentAll, nrow(switchTable), NA)
 summaryTable$consecutivePairs <- ifelse(parentAll, sum(byChr$consecutivePairs, na.rm = TRUE), NA)
 
-write.csv(summaryTable, "results/phase_truthset_comparison.csv", row.names = FALSE)
-write.csv(byChr, "results/phase_truthset_by_chr.csv", row.names = FALSE)
-write.csv(switchTable, "results/phase_truthset_switches.csv", row.names = FALSE)
+write.csv(summaryTable, "results/05_phasing_vs_truthset/phase_truthset_comparison.csv", row.names = FALSE)
+write.csv(byChr, "results/05_phasing_vs_truthset/phase_truthset_by_chr.csv", row.names = FALSE)
+write.csv(switchTable, "results/05_phasing_vs_truthset/phase_truthset_switches.csv", row.names = FALSE)
 print(summaryTable[, c(
     "comparison", "role", "group", "hetGenotypes", "hetPhased",
     "percentPhased", "percentAgree", "parentSwitches", "consecutivePairs"

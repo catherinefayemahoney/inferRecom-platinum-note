@@ -9,7 +9,7 @@
 ##   1. missingness per sample
 ##   2. filters: --mind, --geno and --maf (thresholds in config.sh)
 ##
-## Output: data/plink/qc/ceph1463_truthset.qc.{bed,bim,fam}, and in results/qc/:
+## Output: data/plink/qc/ceph1463_truthset.qc.{bed,bim,fam}, and in results/01_quality_control/:
 ## raw.smiss, qc_summary.tsv
 ## Run from anywhere:  bash 01_data_preparation/03_quality_control.sh
 
@@ -20,7 +20,7 @@ source config.sh
 IN=data/plink/ceph1463_truthset
 QC=data/plink/qc
 OUT=$QC/ceph1463_truthset.qc
-RES=results/qc
+RES=results/01_quality_control
 mkdir -p "$QC" "$RES"
 
 # 1. Missingness per sample. --nonfounders counts all samples, not just founders.

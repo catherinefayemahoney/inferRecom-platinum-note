@@ -1,6 +1,25 @@
 # Generated or downloaded data: rebuilt by `make`
 data/
 
+# Earlier figures and tables kept for comparison
+archive/
+
+# Zero-crossover analysis: kept locally, not part of the published pipeline
+02_recombination_detection/06_zero_crossover_meioses.R
+results/zero_crossover_meioses/
+
+# Checksums of the downloaded files (01_download.sh)
+results/download/
+
+# Truthset crossover figures superseded by figures/truthset_crossovers_combined/
+figures/truthset_crossovers_gviz.R
+figures/truthset_crossovers/
+figures/truthset_crossovers_genome.R
+figures/truthset_crossovers_genome/
+
+# Figures of the package's simulated example data (simCEU)
+figures/simceu_*
+
 # R and editor files
 .Rhistory
 .RData
@@ -14,3 +33,6 @@ CLAUDE.md
 # Rendered documents
 *.html
 *_files/
+
+# Single-chromosome phasing panel (panel 1 of phasing_inheritance.R)
+figures/phasing_inheritance_chr*.png

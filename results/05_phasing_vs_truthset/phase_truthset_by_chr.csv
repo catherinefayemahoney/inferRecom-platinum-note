@@ -113,8 +113,8 @@
 "chr8","NA12882","child","other",111101,111101,111101,NA,1
 "chr9","NA12877","parent","bothParentsHet",35766,35766,35766,NA,NA
 "chr9","NA12877","parent","other",70098,70098,70098,105863,NA
-"chr9","NA12878","parent","bothParentsHet",35766,35766,26243,NA,NA
-"chr9","NA12878","parent","other",67680,67680,49451,103445,NA
+"chr9","NA12878","parent","bothParentsHet",35766,35766,35766,NA,NA
+"chr9","NA12878","parent","other",67680,67680,67680,103445,NA
 "chr9","NA12885","child","bothParentsHet",16612,16612,16612,NA,1
 "chr9","NA12885","child","other",82482,82482,82482,NA,1
 "chr9","NA12881","child","bothParentsHet",20123,20123,20123,NA,1

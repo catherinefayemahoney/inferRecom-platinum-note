@@ -11,7 +11,7 @@
 ## Run from the project root:  Rscript 02_recombination_detection/01_make_maps.R
 ##
 ## Output: data/maps/{female,male,sexavg}_chr<N>.txt, tab-delimited with columns
-## chr, pos (bp, GRCh38), rate (cM/Mb) and cM; and results/map_liftover_summary.csv
+## chr, pos (bp, GRCh38), rate (cM/Mb) and cM; and results/02_make_maps/map_liftover_summary.csv
 
 source("02_recombination_detection/helpers.R")
 requireProjectRoot()
@@ -35,7 +35,7 @@ dlDir <- "data/downloads"
 outDir <- "data/maps"
 dir.create(dlDir, recursive = TRUE, showWarnings = FALSE)
 dir.create(outDir, recursive = TRUE, showWarnings = FALSE)
-dir.create("results", showWarnings = FALSE)
+dir.create("results/02_make_maps", recursive = TRUE, showWarnings = FALSE)
 
 ## Download (skipped if already present)
 archive <- file.path(dlDir, basename(mapUrl))
@@ -107,5 +107,5 @@ liftMap <- function(sex, chrom) {
 summaryDf <- do.call(rbind, lapply(sexes, function(s) {
     do.call(rbind, lapply(chroms, function(ch) liftMap(s, ch)))
 }))
-write.csv(summaryDf, "results/map_liftover_summary.csv", row.names = FALSE)
+write.csv(summaryDf, "results/02_make_maps/map_liftover_summary.csv", row.names = FALSE)
 print(aggregate(cbind(nB37, nKept, cmB37, cmB38) ~ sex, summaryDf, sum))

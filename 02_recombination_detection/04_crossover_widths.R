@@ -7,12 +7,13 @@
 ## Run from the project root, after 03_run_inferrecom.R:
 ##   Rscript 02_recombination_detection/04_crossover_widths.R
 ##
-## Output: results/crossover_widths_summary.csv
+## Output: results/04_crossover_widths/crossover_widths_summary.csv
 
 source("02_recombination_detection/helpers.R")
 requireProjectRoot()
+dir.create("results/04_crossover_widths", recursive = TRUE, showWarnings = FALSE)
 
-xo <- read.csv("results/crossovers.csv")
+xo <- read.csv("results/03_run_inferrecom/crossovers.csv")
 trimAt <- 1e6
 
 summariseWidths <- function(w, set, parent) {
@@ -33,5 +34,5 @@ widthSummary <- do.call(rbind, lapply(names(sets), function(s) {
     )
 }))
 
-write.csv(widthSummary, "results/crossover_widths_summary.csv", row.names = FALSE)
+write.csv(widthSummary, "results/04_crossover_widths/crossover_widths_summary.csv", row.names = FALSE)
 print(widthSummary, digits = 6, row.names = FALSE)
