@@ -81,7 +81,6 @@ The tables and figures are not made by `make`. After `make`, run from the projec
 - `xoDetect()`, `hzRun()` and `xoPhase()` read one chromosome per call, so the analysis loops over chr1-22.
 - The Platinum Pedigree data are GRCh38 and the genetic maps are GRCh37, so the maps are lifted over (step 4). About 0.08% of map positions are lost.
 - PLINK `.bed` files cannot store phase, so phase is lost in the conversion. The truthset VCF itself is phased.
-- The consortium's repository does not document how the truthset was built.
 
 ## Data and software
 
