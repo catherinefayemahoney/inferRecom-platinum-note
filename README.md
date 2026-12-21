@@ -1,6 +1,6 @@
 # inferRecom on the Platinum Pedigree truthset
 
-A reproducible demonstration of the [`inferRecom`](https://github.com/catherinefayemahoney/inferRecom) R package, which detects meiotic recombination in family pedigrees. The example is a nuclear family from the CEPH-1463 [Platinum Pedigree](https://github.com/Platinum-Pedigree-Consortium/Platinum-Pedigree-Datasets): two parents and five children, with phased, curated variant calls on GRCh38.
+A reproducible demonstration of the [`inferRecom`](https://bioconductor.org/packages/inferRecom) R package (Bioconductor), which detects meiotic recombination in family pedigrees. The example is a nuclear family from the CEPH-1463 [Platinum Pedigree](https://github.com/Platinum-Pedigree-Consortium/Platinum-Pedigree-Datasets): two parents and five children, with phased, curated variant calls on GRCh38.
 
 The pipeline downloads the data, prepares PLINK files, and runs `xoDetect()` (crossovers), `hzRun()` (runs of homozygosity) and `xoPhase()` (phasing).
 
@@ -31,17 +31,23 @@ Settings (download URLs, QC thresholds) are in `config.sh`. The pedigree is in `
 ## Requirements
 
 - `bcftools`, `plink2`, `curl`, GNU `make`
-- R (4.6 or later) with `inferRecom` and its dependencies, plus `rtracklayer` for the map lift-over
+- R (4.6 or later) with `inferRecom` 1.0.1 or later (Bioconductor 3.24 or later), plus `rtracklayer` for the map lift-over
 - For the figures: `Gviz`, `ggplot2` and `gridExtra`
 - About 1.5 GB of free disk and an internet connection
 
-`inferRecom` is loaded with `library()` if installed. Otherwise the scripts load it from the source folder in `INFERRECOM_SRC` (default `~/Documents/Bioconductor/inferRecom`). The version and commit used are written to `results/03_run_inferrecom/software_versions.txt`.
+To install `inferRecom` from Bioconductor:
 
-The results here were made with `inferRecom` 0.99.5 plus development changes (commit `77117fd`), in which `xoDetect()` analyses all children of a family together instead of in triples. With the 0.99.5 release, two maternal crossovers are assigned to the wrong child.
+```r
+install.packages("BiocManager")
+BiocManager::install(version = "3.24")
+BiocManager::install("inferRecom")
+```
+
+The scripts stop if `inferRecom` is not installed or is older than 1.0.1. The version used is written to `results/03_run_inferrecom/software_versions.txt`.
 
 ### Phasing and memory
 
-`xoPhase()` phases all 22 chromosomes by default, in 2 parallel workers (`PHASE_JOBS`). One at a time, the 22 chromosomes took about 12 minutes in all. Each worker holds a whole chromosome and needs up to about 2 GB of memory, so keep `PHASE_JOBS` low on a small machine. To phase fewer chromosomes or use one worker:
+`xoPhase()` phases all 22 chromosomes by default, in 2 parallel workers (`PHASE_JOBS`). One at a time, the 22 chromosomes took about 10 minutes in all. Each worker holds a whole chromosome and needs up to about 2 GB of memory, so keep `PHASE_JOBS` low on a small machine. To phase fewer chromosomes or use one worker:
 
 ```bash
 PHASE_CHROMS=21,22 PHASE_JOBS=1 make     # phase chr21 and chr22 only, one at a time
@@ -49,7 +55,7 @@ PHASE_CHROMS=21,22 PHASE_JOBS=1 make     # phase chr21 and chr22 only, one at a 
 
 Delete `data/.stamps/inferrecom` first if the pipeline has already run.
 
-The phased VCFs in `data/phased/` code genotypes against `REF` = PLINK allele 2 and `ALT` = allele 1, which with `plink2` are the reference and alternate alleles. This needs `inferRecom` after 0.99.3: earlier versions swapped them.
+The phased VCFs in `data/phased/` code genotypes against `REF` = PLINK allele 2 and `ALT` = allele 1, which with `plink2` are the reference and alternate alleles.
 
 ## Outputs
 
@@ -62,6 +68,7 @@ The phased VCFs in `data/phased/` code genotypes against `REF` = PLINK allele 2 
 | `results/04_crossover_widths/` | Crossover interval widths (`04_crossover_widths.R`) |
 | `results/05_phasing_vs_truthset/` | `xoPhase()` phase against the truthset's phase (`05_compare_truthset.R`) |
 | `results/06_crossovers_vs_published/` | Crossovers against the published ones (`06_compare_published.R`) |
+| `results/07_time_devel/` | `xoDetect()` run times, release against the development version (`07_time_devel.R`, not run by `make`) |
 | `data/` | Downloaded and generated data. Not under version control; rebuilt by `make` |
 | `reference/` | The published crossovers used in step 9 (see `reference/README.md`) |
 | `tables/` | Tables for the note, made by `tables/make_tables.R` |
@@ -71,6 +78,7 @@ The tables and figures are not made by `make`. After `make`, run from the projec
 
 | Script | Output |
 |---|---|
+| `02_recombination_detection/07_time_devel.R` | Times `xoDetect()` in the release against the Bioconductor development version (vectorised informative-SNP selection), and checks both give the pipeline's crossovers (`results/07_time_devel/`). Installs the development version into `data/devel/`; about 20 minutes |
 | `tables/make_tables.R` | Crossovers per child, every crossover, crossovers matched with the published ones, interval widths, runs of homozygosity (`tables/*.csv`) |
 | `figures/truthset_crossovers_combined_gviz.R` | Maternal and paternal crossover intervals of each child, one figure per chromosome (`figures/truthset_crossovers_combined/`) |
 | `figures/xo_width_histograms.R` | Histograms of the crossover interval widths (`figures/xo_width_histograms/`) |

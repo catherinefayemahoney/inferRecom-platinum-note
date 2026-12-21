@@ -7,22 +7,26 @@ requireProjectRoot <- function() {
     }
 }
 
-## TRUE if inferRecom is installed in an R library. requireNamespace() is not
-## used for this, because it is also TRUE once pkgload::load_all() has loaded the
-## package from source.
-inferRecomInstalled <- function() {
-    "inferRecom" %in% rownames(utils::installed.packages())
-}
+## The inferRecom release the results need: the first with the joint
+## analysis of all children in xoDetect()
+inferRecomMinVersion <- "1.0.1"
 
-## Load inferRecom with library() if installed, otherwise from the source
-## directory in INFERRECOM_SRC (default ~/Documents/Bioconductor/inferRecom).
+## Load inferRecom, installed from Bioconductor (3.24 or later). Stops with
+## install instructions if it is missing or older than inferRecomMinVersion.
 loadInferRecom <- function() {
+    installed <- "inferRecom" %in% rownames(utils::installed.packages())
+    if (!installed || utils::packageVersion("inferRecom") < inferRecomMinVersion) {
+        stop(
+            "inferRecom ", inferRecomMinVersion, " or later is needed",
+            if (installed) sprintf(" (installed: %s)", utils::packageVersion("inferRecom")),
+            ". Install it from Bioconductor 3.24 or later:\n",
+            "  BiocManager::install(version = \"3.24\")\n",
+            "  BiocManager::install(\"inferRecom\")",
+            call. = FALSE
+        )
+    }
     suppressPackageStartupMessages({
-        if (inferRecomInstalled()) {
-            library(inferRecom)
-        } else {
-            pkgload::load_all(inferRecomSource(), quiet = TRUE)
-        }
+        library(inferRecom)
         library(BiocParallel)
         library(GenomicRanges)
         library(VariantAnnotation)
@@ -62,28 +66,7 @@ emptyPhasingSummary <- function(chr) {
     )
 }
 
-inferRecomSource <- function() {
-    Sys.getenv("INFERRECOM_SRC", "~/Documents/Bioconductor/inferRecom")
-}
-
-## The inferRecom version in use: the installed version, or the version in the
-## source directory with its git commit (and a note if there are uncommitted
-## changes), so that a result can be traced to the code that made it.
+## The inferRecom version in use, and the Bioconductor release it came from
 inferRecomVersion <- function() {
-    if (inferRecomInstalled()) {
-        return(as.character(utils::packageVersion("inferRecom")))
-    }
-    src <- path.expand(inferRecomSource())
-    desc <- read.dcf(file.path(src, "DESCRIPTION"), fields = "Version")[1, 1]
-    git <- function(...) {
-        tryCatch(system2("git", c("-C", shQuote(src), ...), stdout = TRUE, stderr = FALSE),
-            error = function(e) character(0), warning = function(w) character(0)
-        )
-    }
-    hash <- git("rev-parse", "--short", "HEAD")
-    dirty <- length(git("status", "--porcelain")) > 0L
-    if (length(hash) == 0L) {
-        return(paste0(desc, " (source, not a git repository)"))
-    }
-    paste0(desc, " (source, commit ", hash, if (dirty) ", with uncommitted changes" else "", ")")
+    sprintf("%s (Bioconductor %s)", utils::packageVersion("inferRecom"), BiocManager::version())
 }

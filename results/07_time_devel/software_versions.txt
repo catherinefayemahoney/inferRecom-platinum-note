@@ -1,0 +1,6 @@
+R version 4.6.1 (2026-06-24)
+release: inferRecom 1.0.1 (Bioconductor 3.24)
+devel:   inferRecom 1.1.1 (git.bioconductor.org, branch devel, commit 5d6a6a2, 2026-12-15)
+xoDetect(): chr1-22, mother and father, serial; familySize = 3, snpFilter = 5, cmFilter = 1
+runs per version: 3, alternating release and devel
+cores: 8; load average (1 min) at start 1.05, at end 1.02

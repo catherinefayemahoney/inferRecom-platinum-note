@@ -1,0 +1,7 @@
+"version","run","order","inferRecom","seconds","crossovers","matchesPipeline"
+"release",1,1,"1.0.1",205,339,TRUE
+"devel",1,2,"1.1.1",57.3,339,TRUE
+"release",2,3,"1.0.1",200.5,339,TRUE
+"devel",2,4,"1.1.1",58.9,339,TRUE
+"release",3,5,"1.0.1",210.7,339,TRUE
+"devel",3,6,"1.1.1",56.6,339,TRUE

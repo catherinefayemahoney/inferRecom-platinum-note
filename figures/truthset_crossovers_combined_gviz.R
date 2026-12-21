@@ -189,7 +189,7 @@ plotChrom <- function(n) {
     grid::pushViewport(grid::viewport(layout.pos.row = 1))
     if (!journal) {
     grid::grid.text(
-        sprintf("Supplementary Figure 4.%d. Crossover intervals detected by xoDetect() on %s, CEPH-1463 family A", n, chrom),
+        sprintf("Supplementary Figure 2.%d. Crossover intervals detected by xoDetect() on %s, CEPH-1463 family A", n, chrom),
         x = grid::unit(12, "pt"), y = grid::unit(0.8, "npc"), just = "left",
         gp = grid::gpar(fontsize = 13, fontface = "bold", col = ink)
     )
